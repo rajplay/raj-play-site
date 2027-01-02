@@ -272,14 +272,28 @@ function isSafeHttpsUrl(value){
  try{const parsed=new URL(String(value));return parsed.protocol==='https:'&&!!parsed.hostname&&!parsed.username&&!parsed.password;}
  catch(_){return false;}
 }
+function getFacebookVideoEmbedUrl(value){
+ try{
+  const parsed=new URL(String(value));
+  const host=parsed.hostname.toLowerCase().replace(/^www\./,'').replace(/^m\./,'').replace(/^web\./,'');
+  if(host==='fb.watch')return 'https://www.facebook.com/plugins/video.php?href='+encodeURIComponent(parsed.href)+'&show_text=0';
+  if(host!=='facebook.com')return '';
+  const path=parsed.pathname.toLowerCase();
+  const isVideoPath=/^\/(reel|watch|share\/v)(\/|$)/.test(path)||/\/videos\/\d+/.test(path)||/^\/video\.php$/.test(path);
+  if(!isVideoPath)return '';
+  parsed.hostname='www.facebook.com';
+  return 'https://www.facebook.com/plugins/video.php?href='+encodeURIComponent(parsed.href)+'&show_text=0';
+ }catch(_){return '';}
+}
 function renderPlayerSource(url){
  if(currentHls){currentHls.destroy();currentHls=null;}
  const safeUrl=isSafeHttpsUrl(url)?url:'';
+ const facebookEmbed=safeUrl?getFacebookVideoEmbedUrl(safeUrl):'';
  let player='<div style="height:100%;display:grid;place-items:center;color:#aab6ca">এই ভিডিওর জন্য বৈধ Player URL দেওয়া হয়নি।</div>';
  if(safeUrl&&/\.m3u8(\?.*)?$/i.test(safeUrl))player='<video id="hlsPlayer" controls playsinline></video>';
  else if(safeUrl&&/\.(mp4|webm|ogg)(\?.*)?$/i.test(safeUrl))player='<video controls playsinline src="'+esc(safeUrl)+'"></video>';
- else if(safeUrl&&/^https?:\/\/(www\.)?facebook\.com\/(reel|watch\/|share\/v\/|[^?]*\/videos\/)/i.test(safeUrl)){const embedUrl='https://www.facebook.com/plugins/video.php?href='+encodeURIComponent(safeUrl)+'&show_text=0';player='<iframe src="'+esc(embedUrl)+'" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>';}
- else if(safeUrl)player='<iframe src="'+esc(safeUrl)+'" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+ else if(facebookEmbed)player='<iframe src="'+esc(facebookEmbed)+'" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="eager" referrerpolicy="origin"></iframe>';
+ else if(safeUrl)player='<iframe src="'+esc(safeUrl)+'" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="eager" referrerpolicy="strict-origin-when-cross-origin"></iframe>';
  $('playerHost').innerHTML=player;
  if(safeUrl&&/\.m3u8(\?.*)?$/i.test(safeUrl)){
   const video=$('hlsPlayer');
