@@ -19,7 +19,7 @@ button{font:inherit;border:0;border-radius:10px;padding:10px 14px;background:lin
 main{max-width:1200px;margin:auto;padding:18px 18px 65px}
 .hero{padding:15px 20px;text-align:center;border-radius:50px;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(100deg,#00baff,#8b35ff,#ff4a19,#ffcf00,#00e7a0) border-box;border:4px solid transparent;color:#111;font-weight:900;font-size:clamp(16px,2.7vw,23px);box-shadow:0 0 22px #8b35ff20}
 .eyebrow,.hero p{display:none}
-#bannerAd{display:none!important}#bannerAd img{max-height:120px!important;border-radius:3px!important;border:0!important}
+#bannerAd{display:block!important;min-height:0}#bannerAd:empty{display:none!important}#bannerAd img{max-height:220px!important;border-radius:12px!important;border:1px solid #26364c!important}
 .section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:25px 0 13px}.section-head h2{font-size:clamp(19px,3vw,28px);margin:0}
 #categories{display:flex;align-items:center;gap:8px;overflow-x:auto;padding:5px 2px 11px;scrollbar-width:none;overscroll-behavior-x:contain;scroll-snap-type:x proximity}#categories::-webkit-scrollbar{display:none}
 #categories .chip{flex:0 0 auto;scroll-snap-align:start;white-space:nowrap;min-height:36px;padding:6px 14px;border:2px solid transparent;border-radius:24px;color:#fff;font-size:13px;font-weight:850;line-height:1.2;background:linear-gradient(#08090d,#08090d) padding-box,linear-gradient(110deg,#00e7a0,#00baff,#ff3a27,#ffb52e) border-box;box-shadow:0 0 8px #00e7a022}
@@ -33,7 +33,7 @@ main{max-width:1200px;margin:auto;padding:18px 18px 65px}
 .live-card button{position:relative;z-index:2;background:var(--pink)!important;color:white!important;border:2px solid white!important;border-radius:35px!important;padding:13px 28px!important;box-shadow:0 0 22px #ff0750aa!important;font-size:17px}
 .live-dot{position:relative;z-index:2;display:inline-block!important;background:#ff1c35!important}
 #videoSection .section-head{margin-top:28px}
-.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}#videoList{grid-template-columns:repeat(var(--desktop-card-columns,2),minmax(0,1fr))}
 .card{min-width:0;background:linear-gradient(145deg,#171820,#101116);border:2px solid transparent;border-radius:17px;overflow:hidden;cursor:pointer;transition:.2s;background:linear-gradient(#111319,#111319) padding-box,linear-gradient(130deg,#8b35ff,#ff174d,#00e7c7,#f4cf25) border-box}
 .card:hover{transform:translateY(-3px);box-shadow:0 0 20px #25e6d01c}
 .poster{width:100%;aspect-ratio:16/9;object-fit:cover;background:#202b40;display:block}
@@ -51,7 +51,7 @@ footer{border-top:1px solid #28282e;padding:25px;text-align:center;color:var(--m
 .age-cancel-button{margin-top:10px;width:100%;padding:11px 14px;border:1px solid #46516a;border-radius:12px;background:transparent;color:#d3d9e5;font-weight:700;cursor:pointer}
 .dialog h2{margin:8px 0}.dialog p{color:#c0cbe0;line-height:1.6;white-space:pre-wrap}.auth-fields{display:grid;gap:10px}.auth-fields input{padding:12px;border-radius:9px;border:1px solid #333;background:#080f1c;color:white;width:100%}.hint{font-size:13px;color:var(--muted)}.hidden{display:none!important}#notice{margin:12px 0;padding:11px;border-radius:9px;background:#17383b;color:#c8fff7}
 body.light{color-scheme:light;--bg:#f3f5fb;--panel:#fff;--text:#111827;--muted:#58657a;--line:#d5ddeb;background:#f3f5fb}body.light header{background:#fffffff0}body.light .search input,body.light .card,body.light .live-card,body.light .dialog,body.light .empty{background:#fff;color:#111827}body.light .chip{background:#fff;color:#263247}
-@media(max-width:700px){.top{padding:10px 12px;gap:8px;flex-wrap:nowrap}.brand{font-size:clamp(15px,4vw,21px);gap:8px;letter-spacing:.5px}.brand:before{width:43px;height:43px;font-size:19px}.search{display:none}.top button{padding:8px 10px}main{padding:13px 12px 50px}.hero{padding:12px 13px;border-radius:40px}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{border-radius:14px}.card-info{padding:9px}.card h3{font-size:13px}.live-card{min-height:220px!important;border-radius:22px!important}.section-head h2{font-size:19px}.quick-menu{right:10px;top:58px}}
+@media(max-width:700px){.top{padding:10px 12px;gap:8px;flex-wrap:nowrap}.brand{font-size:clamp(15px,4vw,21px);gap:8px;letter-spacing:.5px}.brand:before{width:43px;height:43px;font-size:19px}.search{display:none}.top button{padding:8px 10px}main{padding:13px 12px 50px}.hero{padding:12px 13px;border-radius:40px}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#videoList{grid-template-columns:repeat(var(--mobile-card-columns,1),minmax(0,1fr))}.card{border-radius:14px}.card-info{padding:9px}.card h3{font-size:13px}.live-card{min-height:220px!important;border-radius:22px!important}.section-head h2{font-size:19px}.quick-menu{right:10px;top:58px}}
 
 /* Header proportions and control order matched to supplied reference */
 .top{min-height:82px;padding:12px 18px;gap:14px}
@@ -96,7 +96,8 @@ body.light{color-scheme:light;--bg:#f3f5fb;--panel:#fff;--text:#111827;--muted:#
 <section id="liveSection"><div class="section-head"><h2>🔥 সরাসরি লাইভ দেখুন 🔥</h2></div><div class="cards" id="liveList"><div class="loading">লাইভ চ্যানেল লোড হচ্ছে…</div></div></section>
 <div id="smartlinkLiveAd" aria-label="Sponsored advertisement"></div>
 <section id="videoSection"><div class="section-head"><h2>জনপ্রিয় ভিডিও</h2><span class="hint" id="resultCount"></span></div><div class="cards" id="videoList"><div class="loading">ভিডিও লোড হচ্ছে…</div></div></section>
-<div id="smartlinkFooterAd" aria-label="Sponsored advertisement"></div></main><footer>© <span id="year"></span> RAJPIAY · Enjoy responsibly<br><button type="button" class="developer-link" id="developerInfoLink">Developer Info</button></footer>
+<div id="smartlinkFooterAd" aria-label="Sponsored advertisement"></div></main><footer><div id="footerCustomText">© <span id="year"></span> RAJPIAY · Enjoy responsibly</div><nav id="footerCustomLinks" aria-label="Footer links" style="display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:12px"></nav><button type="button" class="developer-link" id="developerInfoLink">Developer Info</button></footer>
+<div class="modal" id="adminPromoPopup" role="dialog" aria-modal="true" aria-labelledby="adminPromoTitle"><div class="dialog age-dialog"><button class="close" type="button" id="adminPromoClose" aria-label="Close">✕</button><div class="age-lock-icon">✦</div><h2 id="adminPromoTitle">বিশেষ বিজ্ঞপ্তি</h2><p id="adminPromoMessage">আমাদের সঙ্গে যুক্ত থাকুন।</p><a id="adminPromoLink" class="developer-link hidden" href="#" target="_blank" rel="noopener noreferrer">Join Now</a></div></div>
 <div class="modal" id="watchModal"><div class="dialog"><button class="close" data-close="watchModal">✕</button><div id="watchContent"></div></div></div>
 <div class="modal" id="developerInfoModal" role="dialog" aria-modal="true" aria-labelledby="developerInfoTitle"><div class="dialog age-dialog"><button class="close" data-close="developerInfoModal">✕</button><div class="age-lock-icon">ⓘ</div><h2 id="developerInfoTitle">Developer Info</h2><p>বিশেষ কনটেন্ট দেখতে নিচের লক করা অপশনটি নির্বাচন করুন।</p><button type="button" class="developer-option" id="developerAdultOption"><span>🔒 ১৮+ Video<small>শুধু ১৮ বছর বা তার বেশি বয়সীদের জন্য</small></span><span>লকড</span></button></div></div><div class="modal" id="adultSelectionModal" role="dialog" aria-modal="true" aria-labelledby="adultSelectionTitle"><div class="dialog age-dialog"><button class="close" data-close="adultSelectionModal">✕</button><div class="age-lock-icon">🔞</div><h2 id="adultSelectionTitle">কনটেন্ট নির্বাচন</h2><p>আপনি ১৮+ ভিডিও নির্বাচন করেছেন। বয়স নিশ্চিত করতে পরের বোতামটি চাপুন।</p><div class="developer-option selected" aria-selected="true"><span>🔞 ১৮+ Video<small>নির্বাচিত কনটেন্ট</small></span><span>✓ নির্বাচিত</span></div><button type="button" class="age-cancel-button" id="confirmAdultSelection">নির্বাচন নিশ্চিত করে এগিয়ে যান</button></div></div><div class="modal" id="adultVideosModal" role="dialog" aria-modal="true" aria-labelledby="adultVideosTitle"><div class="dialog"><button class="close" data-close="adultVideosModal">✕</button><h2 id="adultVideosTitle">১৮+ ভিডিও</h2><p class="hint">শুধু প্রাপ্তবয়স্কদের জন্য।</p><div class="adult-list" id="adultVideoList"></div></div></div><div class="modal" id="ageConfirmModal" role="dialog" aria-modal="true" aria-labelledby="ageConfirmTitle" aria-describedby="ageConfirmText"><div class="dialog age-dialog"><div class="age-lock-icon">🔒</div><h2 id="ageConfirmTitle">১৮+ বয়স যাচাই</h2><p id="ageConfirmText">আপনি কি নিশ্চিত যে আপনার বয়স ১৮ বছর বা তার বেশি?</p><button type="button" class="age-confirm-button" id="confirmAdultAge">১৮+ নিশ্চিত করতে ট্যাপ করে ধরে রাখুন</button><button type="button" class="age-cancel-button" id="cancelAdultAge">না, ফিরে যান</button></div></div>
 <div class="modal" id="authModal"><div class="dialog" style="max-width:430px"><button class="close" data-close="authModal">✕</button><h2 id="authTitle">Login / Signup</h2><p class="hint">অ্যাকাউন্ট থাকলে লগইন করুন, না থাকলে নতুন অ্যাকাউন্ট খুলুন।</p><form id="authForm" class="auth-fields"><input id="authEmail" type="email" placeholder="Email address" required><input id="authPassword" type="password" placeholder="Password (Signup: কমপক্ষে ১২ অক্ষর)" required><button id="authSubmit" type="submit">Login</button></form><p class="hint" id="authSwitch">নতুন অ্যাকাউন্ট? <a href="#" id="switchMode">Signup করুন</a></p><p class="hint" id="authMessage" role="status"></p></div></div>
@@ -138,18 +139,20 @@ function showModal(id){$(id).classList.add('show');}
 function hideModal(id){$(id).classList.remove('show');if(id==='watchModal'){if(currentHls){currentHls.destroy();currentHls=null;}if(videoAdTimer){clearInterval(videoAdTimer);videoAdTimer=null;}}}
 document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>hideModal(b.dataset.close)));
 document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)hideModal(m.id)}));
+$('adminPromoClose')?.addEventListener('click',()=>{sessionStorage.setItem('rajpiay-promo-dismissed','1');hideModal('adminPromoPopup');});
 function updateMenuState(){const light=document.body.classList.contains('light');$('menuThemeBtn').textContent=light?'☾ লাইট মোড':'⚡ ডার্ক মোড';$('menuAuthBtn').classList.toggle('hidden',!!user);$('menuLogoutBtn').classList.toggle('hidden',!user);$('menuAuthBtn').textContent='♙ লগইন';$('menuLogoutBtn').textContent='↪ লগআউট';}
 $('themeBtn').onclick=()=>{document.body.classList.toggle('light');localStorage.setItem('rajpiay-theme',document.body.classList.contains('light')?'light':'dark');updateMenuState();};
 if(localStorage.getItem('rajpiay-theme')==='light')document.body.classList.add('light');
 updateMenuState();
 async function loadSiteSettings(){
- const keys=['site_title','welcome_notice','telegram_url','whatsapp_url','design_bg','design_card','design_text','design_accent','design_radius','design_font','design_css','banner_ad_enabled','banner_ad_image','banner_ad_link','adsterra_banner_enabled','adsterra_banner_code','adsterra_hero_enabled','adsterra_hero_url','adsterra_category_enabled','adsterra_category_url','adsterra_live_enabled','adsterra_live_url','adsterra_video_enabled','adsterra_video_url','adsterra_footer_enabled','adsterra_footer_url'];
+ const keys=['site_title','welcome_notice','telegram_url','whatsapp_url','design_bg','design_card','design_text','design_accent','design_radius','design_font','design_css','banner_ad_enabled','banner_ad_image','banner_ad_link','adsterra_banner_enabled','adsterra_banner_code','adsterra_hero_enabled','adsterra_hero_url','adsterra_category_enabled','adsterra_category_url','adsterra_live_enabled','adsterra_live_url','adsterra_video_enabled','adsterra_video_url','adsterra_footer_enabled','adsterra_footer_url','mobile_card_columns','desktop_card_columns','promo_popup_enabled','promo_popup_title','promo_popup_message','promo_popup_url','promo_popup_button','footer_text','footer_privacy_url','footer_terms_url','footer_contact_url'];
  try{
   const {data,error}=await db.from('site_settings').select('setting_name,setting_value').in('setting_name',keys);
   if(error)throw error;
   const m=Object.fromEntries((data||[]).map(x=>[x.setting_name,x.setting_value]));
   const hexColor=v=>/^#[0-9a-f]{6}$/i.test(v||'');
   const root=document.documentElement;
+  const mobileCols=Math.max(1,Math.min(2,Number(m.mobile_card_columns)||1));const desktopCols=Math.max(1,Math.min(4,Number(m.desktop_card_columns)||2));root.style.setProperty('--mobile-card-columns',String(mobileCols));root.style.setProperty('--desktop-card-columns',String(desktopCols));
   if(hexColor(m.design_bg))root.style.setProperty('--bg',m.design_bg);
   if(hexColor(m.design_card))root.style.setProperty('--panel',m.design_card);
   if(hexColor(m.design_text))root.style.setProperty('--text',m.design_text);
@@ -162,7 +165,10 @@ async function loadSiteSettings(){
   if(!custom){custom=document.createElement('style');custom.id='adminCustomDesign';document.head.appendChild(custom);}
   custom.textContent='.card{background:var(--panel,#111319)!important;border-radius:'+radius+'px!important;color:var(--text,#f5f5f7)!important}.live-card{border-color:var(--pink,#ff0750)!important}.live-card button{background:var(--pink,#ff0750)!important}'+(typeof m.design_css==='string'?m.design_css.slice(0,12000):'');
   if(m.site_title){document.title=m.site_title+' — Watch & Enjoy';document.querySelector('.brand').textContent=m.site_title;}
-  const notice=(m.welcome_notice||'').trim();if(notice){$('notice').textContent=notice;$('notice').classList.remove('hidden');}
+  const footerText=(m.footer_text||'').trim();$('footerCustomText').textContent=footerText?footerText+' · '+new Date().getFullYear():'© '+new Date().getFullYear()+' '+(m.site_title||'RAJPIAY')+' · Enjoy responsibly';
+  const footerLinks=$('footerCustomLinks');footerLinks.replaceChildren();for(const [key,label] of [['footer_privacy_url','Privacy Policy'],['footer_terms_url','Terms & Conditions'],['footer_contact_url','Contact Us']]){const url=(m[key]||'').trim();if(!isSafeHttpsUrl(url))continue;const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=label;a.style.cssText='color:var(--text);text-decoration:underline;text-underline-offset:3px';footerLinks.appendChild(a);}
+  const popupEnabled=m.promo_popup_enabled==='true',popupUrl=(m.promo_popup_url||'').trim();if(popupEnabled&&!sessionStorage.getItem('rajpiay-promo-dismissed')){const popup=document.getElementById('adminPromoPopup');if(popup){document.getElementById('adminPromoTitle').textContent=(m.promo_popup_title||'বিশেষ বিজ্ঞপ্তি').slice(0,100);document.getElementById('adminPromoMessage').textContent=(m.promo_popup_message||'আমাদের Telegram চ্যানেলে যুক্ত থাকুন।').slice(0,500);const link=document.getElementById('adminPromoLink');if(isSafeHttpsUrl(popupUrl)){link.href=popupUrl;link.textContent=(m.promo_popup_button||'Join Now').slice(0,40);link.classList.remove('hidden');}else link.classList.add('hidden');setTimeout(()=>popup.classList.add('show'),1200);}}
+  const notice=(m.welcome_notice||'').trim();if(notice){document.querySelectorAll('.hero-track span').forEach(span=>{span.textContent=notice;});$('notice').classList.add('hidden');}else{$('notice').classList.add('hidden');}
   const banner=document.getElementById('bannerAd');banner.replaceChildren();
   const image=(m.banner_ad_image||'').trim(),link=(m.banner_ad_link||'').trim();
   if(m.banner_ad_enabled==='true'&&isSafeHttpsUrl(image)){
@@ -278,12 +284,12 @@ function isSafeHttpsUrl(value){
 function getYouTubeEmbedUrl(value){
  try{
   const parsed=new URL(String(value));
-  const host=parsed.hostname.toLowerCase().replace(/^www\\./,'').replace(/^m\\./,'');
+  const host=parsed.hostname.toLowerCase().replace(/^www\./,'').replace(/^m\./,'');
   let id='';
   if(host==='youtu.be')id=parsed.pathname.split('/').filter(Boolean)[0]||'';
   else if(host==='youtube.com'||host==='youtube-nocookie.com'){
    if(parsed.pathname==='/watch')id=parsed.searchParams.get('v')||'';
-   else if(/^\\/(shorts|embed|live)\\//.test(parsed.pathname))id=parsed.pathname.split('/')[2]||'';
+   else if(/^\/(shorts|embed|live)\//.test(parsed.pathname))id=parsed.pathname.split('/')[2]||'';
   }else return '';
   if(!/^[A-Za-z0-9_-]{11}$/.test(id))return '';
   return 'https://www.youtube-nocookie.com/embed/'+id+'?rel=0';
@@ -292,11 +298,11 @@ function getYouTubeEmbedUrl(value){
 function getFacebookVideoEmbedUrl(value){
  try{
   const parsed=new URL(String(value));
-  const host=parsed.hostname.toLowerCase().replace(/^www\\./,'').replace(/^m\\./,'').replace(/^web\\./,'');
+  const host=parsed.hostname.toLowerCase().replace(/^www\./,'').replace(/^m\./,'').replace(/^web\./,'');
   if(host==='fb.watch')return 'https://www.facebook.com/plugins/video.php?href='+encodeURIComponent(parsed.href)+'&show_text=0';
   if(host!=='facebook.com')return '';
   const path=parsed.pathname.toLowerCase();
-  const isVideoPath=/^\\/(reel|watch|share\\/(v|r))(\\/|$)/.test(path)||/\\/videos\\/\\d+/.test(path)||/^\\/video\\.php$/.test(path);
+  const isVideoPath=/^\/(reel|watch|share\/(v|r))(\/|$)/.test(path)||/\/videos\/\d+/.test(path)||/^\/video\.php$/.test(path);
   if(!isVideoPath)return '';
   parsed.hostname='www.facebook.com';
   return 'https://www.facebook.com/plugins/video.php?href='+encodeURIComponent(parsed.href)+'&show_text=0';
@@ -308,13 +314,13 @@ function renderPlayerSource(url){
  const facebookEmbed=safeUrl?getFacebookVideoEmbedUrl(safeUrl):'';
  const youtubeEmbed=safeUrl?getYouTubeEmbedUrl(safeUrl):'';
  let player='<div style="height:100%;display:grid;place-items:center;color:#aab6ca">এই ভিডিওর জন্য বৈধ Player URL দেওয়া হয়নি।</div>';
- if(safeUrl&&/\\.m3u8(\\?.*)?$/i.test(safeUrl))player='<video id="hlsPlayer" controls playsinline></video>';
- else if(safeUrl&&/\\.(mp4|webm|ogg)(\\?.*)?$/i.test(safeUrl))player='<video controls playsinline src="'+esc(safeUrl)+'"></video>';
+ if(safeUrl&&/\.m3u8(\?.*)?$/i.test(safeUrl))player='<video id="hlsPlayer" controls playsinline></video>';
+ else if(safeUrl&&/\.(mp4|webm|ogg)(\?.*)?$/i.test(safeUrl))player='<video controls playsinline src="'+esc(safeUrl)+'"></video>';
  else if(facebookEmbed)player='<iframe src="'+esc(facebookEmbed)+'" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="eager" referrerpolicy="origin"></iframe>';
  else if(youtubeEmbed)player='<iframe src="'+esc(youtubeEmbed)+'" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="eager" referrerpolicy="strict-origin-when-cross-origin"></iframe>';
  else if(safeUrl)player='<iframe src="'+esc(safeUrl)+'" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="eager" referrerpolicy="strict-origin-when-cross-origin"></iframe>';
  $('playerHost').innerHTML=player;
- if(safeUrl&&/\\.m3u8(\\?.*)?$/i.test(safeUrl)){
+ if(safeUrl&&/\.m3u8(\?.*)?$/i.test(safeUrl)){
   const video=$('hlsPlayer');
   if(window.Hls&&Hls.isSupported()){currentHls=new Hls();currentHls.loadSource(safeUrl);currentHls.attachMedia(video);}
   else if(video&&video.canPlayType('application/vnd.apple.mpegurl'))video.src=safeUrl;
