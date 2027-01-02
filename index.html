@@ -21,9 +21,10 @@ main{max-width:1200px;margin:auto;padding:18px 18px 65px}
 .eyebrow,.hero p{display:none}
 #bannerAd{display:none!important}#bannerAd img{max-height:120px!important;border-radius:3px!important;border:0!important}
 .section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:25px 0 13px}.section-head h2{font-size:clamp(19px,3vw,28px);margin:0}
-#categories{display:flex;gap:9px;overflow-x:auto;padding:5px 2px 12px;scrollbar-width:none}#categories::-webkit-scrollbar{display:none}
-.chip{white-space:nowrap;background:#08090d;color:#fff;border:2px solid transparent;border-radius:30px;padding:9px 17px;font-weight:800;background:linear-gradient(#090a0e,#090a0e) padding-box,linear-gradient(100deg,#00e7a0,#00baff,#9d32ff,#ff3a27,#ffb52e) border-box}
-.chip.active{background:linear-gradient(#fff,#fff) padding-box,linear-gradient(100deg,#00e7a0,#00baff,#9d32ff,#ff3a27,#ffb52e) border-box;color:#111}
+#categories{display:flex;align-items:center;gap:8px;overflow-x:auto;padding:5px 2px 11px;scrollbar-width:none;overscroll-behavior-x:contain;scroll-snap-type:x proximity}#categories::-webkit-scrollbar{display:none}
+#categories .chip{flex:0 0 auto;scroll-snap-align:start;white-space:nowrap;min-height:36px;padding:6px 14px;border:2px solid transparent;border-radius:24px;color:#fff;font-size:13px;font-weight:850;line-height:1.2;background:linear-gradient(#08090d,#08090d) padding-box,linear-gradient(110deg,#00e7a0,#00baff,#ff3a27,#ffb52e) border-box;box-shadow:0 0 8px #00e7a022}
+#categories .chip.active{color:#111;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(110deg,#00e7a0,#00baff,#ff3a27,#ffb52e) border-box}
+#categoriesSection .section-head{display:none}
 #liveSection .section-head{justify-content:center;margin:23px 0 15px}#liveSection .section-head h2{font-size:clamp(22px,4vw,34px);font-weight:950;background:linear-gradient(90deg,#ffdf33,#27d9ff,#ff29a8);background-clip:text;-webkit-background-clip:text;color:transparent;text-shadow:0 0 18px #ff075044}
 #liveList{display:block}
 .live-card{position:relative!important;display:flex!important;align-items:center!important;justify-content:center!important;flex-direction:column!important;gap:10px!important;min-height:250px;padding:18px!important;overflow:hidden;border:3px solid var(--pink)!important;border-radius:27px!important;background:radial-gradient(ellipse at center,#38202d,#111116 70%)!important;box-shadow:0 0 22px #ff075044,inset 0 0 30px #ff075022!important;text-align:center}
@@ -90,7 +91,7 @@ body.light{color-scheme:light;--bg:#f3f5fb;--panel:#fff;--text:#111827;--muted:#
 <div id="socialLinks" style="position:fixed;right:14px;bottom:16px;z-index:15;display:grid;gap:8px"></div>
 <section class="hero" aria-label="স্বাগতম! স্পন্সরের সাইটে ভিজিট করে সাইন আপ সম্পন্ন করুন এবং ২৪ ঘণ্টার জন্য অ্যাড-ফ্রি প্রিমিয়াম ভিডিও উপভোগ করুন!"><div class="hero-marquee"><div class="hero-track"><span>স্বাগতম! ১ মিনিট স্পন্সরের সাইটে ভিজিট করে সাইন আপ সম্পন্ন করুন এবং ২৪ ঘণ্টার জন্য অ্যাড-ফ্রি প্রিমিয়াম ভিডিও উপভোগ করুন!</span><span aria-hidden="true">স্বাগতম! ১ মিনিট স্পন্সরের সাইটে ভিজিট করে সাইন আপ সম্পন্ন করুন এবং ২৪ ঘণ্টার জন্য অ্যাড-ফ্রি প্রিমিয়াম ভিডিও উপভোগ করুন!</span></div></div></section>
 <div id="bannerAd" aria-label="Advertisement"></div><div id="smartlinkHeroAd" aria-label="Sponsored advertisement"></div>
-<section><div class="section-head"><h2>ভিডিও ক্যাটাগরি</h2></div><div class="chips" id="categories"><span class="hint">লোড হচ্ছে…</span></div></section>
+<section id="categoriesSection" aria-label="ভিডিও ক্যাটাগরি"><div class="section-head"><h2>ভিডিও ক্যাটাগরি</h2></div><div class="chips" id="categories"><span class="hint">লোড হচ্ছে…</span></div></section>
 <div id="smartlinkCategoryAd" aria-label="Sponsored advertisement"></div>
 <section id="liveSection"><div class="section-head"><h2>🔥 সরাসরি লাইভ দেখুন 🔥</h2></div><div class="cards" id="liveList"><div class="loading">লাইভ চ্যানেল লোড হচ্ছে…</div></div></section>
 <div id="smartlinkLiveAd" aria-label="Sponsored advertisement"></div>
@@ -196,6 +197,8 @@ async function loadCategories(){
   const {data,error}=await db.from('categories').select('id,name').order('name');
   if(error)throw error;
   const rows=Array.isArray(data)?data:[];
+  const preferred=['ট্রেন্ডিং ভিডিও','প্রাইভেট ভিডিও','Islamic Serial','তুর্কি সিরিয়াল','বাংলা নাটক','চাইনিজ বাংলা ভার্সন','Hindi Video','Korean movie','শর্ট রিলস ভিডিও'];
+  rows.sort((a,b)=>{const ai=preferred.indexOf(a.name),bi=preferred.indexOf(b.name);return (ai<0?999:ai)-(bi<0?999:bi)||String(a.name).localeCompare(String(b.name));});
   $('categories').innerHTML='<button class="chip active" data-cat="all">সব / All</button>'+rows.map(c=>'<button class="chip" data-cat="'+c.id+'">'+esc(c.name)+'</button>').join('');
   $('categories').querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{selectedCategory=b.dataset.cat;$('categories').querySelectorAll('.chip').forEach(x=>x.classList.toggle('active',x===b));renderVideos().catch(err=>console.warn('Video filtering failed:',err));});
  }catch(err){
