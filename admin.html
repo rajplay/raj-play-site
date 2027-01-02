@@ -735,7 +735,7 @@ function editLive(id){
 
 async function loadAdSettings(){
  const names=['guest_ads_enabled','guest_ad_interval_minutes','banner_ad_enabled','banner_ad_image','banner_ad_link','adsterra_banner_enabled','adsterra_banner_code','adsterra_hero_enabled','adsterra_hero_url','adsterra_category_enabled','adsterra_category_url','adsterra_live_enabled','adsterra_live_url','adsterra_video_enabled','adsterra_video_url','adsterra_footer_enabled','adsterra_footer_url'];
- const form=$('adSettingsForm');form.querySelectorAll('input,textarea').forEach(el=>el.disabled=true);
+ const form=$('adSettingsForm');form.querySelectorAll('input,textarea,select').forEach(el=>el.disabled=true);
  try{
   const [{data,error},{data:privateData,error:privateError}]=await Promise.all([
    db.from('site_settings').select('setting_name,setting_value').in('setting_name',names),
@@ -748,7 +748,7 @@ async function loadAdSettings(){
   const placements=[['Hero','hero'],['Category','category'],['Live','live'],['Video','video'],['Footer','footer']];for(const [label,key] of placements){$('smartlink'+label+'Enabled').checked=map['adsterra_'+key+'_enabled']!==undefined?map['adsterra_'+key+'_enabled']==='true':key==='hero';$('smartlink'+label+'Url').value=map['adsterra_'+key+'_url']||(key==='hero'?'https://full-measure.org/4/fd58080cb504ae9b918132b042c984b3':'');}
   $('adSettingsStatus').textContent='বর্তমান Guest Ads, Banner এবং Smartlink সেটিংস লোড হয়েছে।';
  }catch(err){$('adSettingsStatus').textContent='Ad settings লোড হয়নি: '+(err?.message||'নেটওয়ার্ক সমস্যা');}
- finally{form.querySelectorAll('input,textarea').forEach(el=>el.disabled=false);}
+ finally{form.querySelectorAll('input,textarea,select').forEach(el=>el.disabled=false);}
 }
 $('adSettingsForm').addEventListener('submit',async e=>{
  e.preventDefault();const interval=Number($('guestAdInterval').value),image=$('bannerAdImage').value.trim(),link=$('bannerAdLink').value.trim();
@@ -984,7 +984,7 @@ async function loadReports(){
 $('reloadReports').addEventListener('click',()=>runAdminAction($('reloadReports'),loadReports,'রিপোর্ট Refresh করা যায়নি'));
 const settingKeys=['site_title','welcome_notice','telegram_url','whatsapp_url','design_bg','design_card','design_text','design_accent','design_radius','design_font','design_css','mobile_card_columns','desktop_card_columns','promo_popup_enabled','promo_popup_title','promo_popup_message','promo_popup_url','promo_popup_button','footer_text','footer_privacy_url','footer_terms_url','footer_contact_url'];
 async function loadSiteSettings(){
- const form=$('siteSettingsForm');form.querySelectorAll('input,textarea').forEach(el=>el.disabled=true);
+ const form=$('siteSettingsForm');form.querySelectorAll('input,textarea,select').forEach(el=>el.disabled=true);
  try{
   const {data,error}=await db.from('site_settings').select('setting_name,setting_value').in('setting_name',settingKeys);
   if(error)throw error;
@@ -992,7 +992,7 @@ async function loadSiteSettings(){
   $('siteTitle').value=m.site_title||'RAJPIAY';$('welcomeNotice').value=m.welcome_notice||'';$('telegramLink').value=m.telegram_url||'';$('whatsappLink').value=m.whatsapp_url||'';$('designBg').value=m.design_bg||'#050505';$('designCard').value=m.design_card||'#111319';$('designText').value=m.design_text||'#f5f5f7';$('designAccent').value=m.design_accent||'#ff0750';$('designRadius').value=m.design_radius||'17';$('designFont').value=m.design_font||'15';$('designCss').value=m.design_css||'';$('mobileCardColumns').value=m.mobile_card_columns||'1';$('desktopCardColumns').value=m.desktop_card_columns||'2';$('promoPopupEnabled').checked=m.promo_popup_enabled==='true';$('promoPopupTitle').value=m.promo_popup_title||'বিশেষ বিজ্ঞপ্তি';$('promoPopupMessage').value=m.promo_popup_message||'';$('promoPopupUrl').value=m.promo_popup_url||'';$('promoPopupButton').value=m.promo_popup_button||'Join Now';$('footerText').value=m.footer_text||'';$('footerPrivacyUrl').value=m.footer_privacy_url||'';$('footerTermsUrl').value=m.footer_terms_url||'';$('footerContactUrl').value=m.footer_contact_url||'';updateDesignLabels();
   note('Site Settings লোড হয়েছে।');
  }catch(err){note('Site Settings লোড হয়নি: '+(err?.message||'নেটওয়ার্ক সমস্যা'),true);}
- finally{form.querySelectorAll('input,textarea').forEach(el=>el.disabled=false);}
+ finally{form.querySelectorAll('input,textarea,select').forEach(el=>el.disabled=false);}
 }
 function updateDesignLabels(){$('designRadiusLabel').textContent=$('designRadius').value+'px';$('designFontLabel').textContent=$('designFont').value+'px';}
 ['designRadius','designFont'].forEach(id=>$(id).addEventListener('input',updateDesignLabels));
