@@ -1,0 +1,31 @@
+name: Validate RAJPIAY HTML
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main, feat/admin-controlled-layout-ads-footer]
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check inline JavaScript syntax
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const vm = require('node:vm');
+          for (const file of ['index.html', 'admin.html']) {
+            const html = fs.readFileSync(file, 'utf8');
+            if (!/^<!doctype html>/i.test(html.trimStart())) throw new Error(file + ': missing HTML doctype');
+            const scripts = [...html.matchAll(/<script\\b([^>]*)>([\\s\\S]*?)<\\/script\\s*>/gi)]
+              .filter(match => !/\\bsrc\\s*=/.test(match[1]));
+            if (!scripts.length) throw new Error(file + ': no inline scripts found');
+            scripts.forEach((match, i) => {
+              try { new vm.Script(match[2], { filename: file + ':inline-script-' + (i + 1) }); }
+              catch (error) { console.error(error.stack); process.exitCode = 1; }
+            });
+          }
+          NODE
