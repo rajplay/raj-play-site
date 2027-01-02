@@ -272,14 +272,28 @@ function isSafeHttpsUrl(value){
  try{const parsed=new URL(String(value));return parsed.protocol==='https:'&&!!parsed.hostname&&!parsed.username&&!parsed.password;}
  catch(_){return false;}
 }
+function getYouTubeEmbedUrl(value){
+ try{
+  const parsed=new URL(String(value));
+  const host=parsed.hostname.toLowerCase().replace(/^www\\./,'').replace(/^m\\./,'');
+  let id='';
+  if(host==='youtu.be')id=parsed.pathname.split('/').filter(Boolean)[0]||'';
+  else if(host==='youtube.com'||host==='youtube-nocookie.com'){
+   if(parsed.pathname==='/watch')id=parsed.searchParams.get('v')||'';
+   else if(/^\\/(shorts|embed|live)\\//.test(parsed.pathname))id=parsed.pathname.split('/')[2]||'';
+  }else return '';
+  if(!/^[A-Za-z0-9_-]{11}$/.test(id))return '';
+  return 'https://www.youtube-nocookie.com/embed/'+id+'?rel=0';
+ }catch(_){return '';}
+}
 function getFacebookVideoEmbedUrl(value){
  try{
   const parsed=new URL(String(value));
-  const host=parsed.hostname.toLowerCase().replace(/^www\./,'').replace(/^m\./,'').replace(/^web\./,'');
+  const host=parsed.hostname.toLowerCase().replace(/^www\\./,'').replace(/^m\\./,'').replace(/^web\\./,'');
   if(host==='fb.watch')return 'https://www.facebook.com/plugins/video.php?href='+encodeURIComponent(parsed.href)+'&show_text=0';
   if(host!=='facebook.com')return '';
   const path=parsed.pathname.toLowerCase();
-  const isVideoPath=/^\/(reel|watch|share\/v)(\/|$)/.test(path)||/\/videos\/\d+/.test(path)||/^\/video\.php$/.test(path);
+  const isVideoPath=/^\\/(reel|watch|share\\/(v|r))(\\/|$)/.test(path)||/\\/videos\\/\\d+/.test(path)||/^\\/video\\.php$/.test(path);
   if(!isVideoPath)return '';
   parsed.hostname='www.facebook.com';
   return 'https://www.facebook.com/plugins/video.php?href='+encodeURIComponent(parsed.href)+'&show_text=0';
@@ -289,13 +303,15 @@ function renderPlayerSource(url){
  if(currentHls){currentHls.destroy();currentHls=null;}
  const safeUrl=isSafeHttpsUrl(url)?url:'';
  const facebookEmbed=safeUrl?getFacebookVideoEmbedUrl(safeUrl):'';
+ const youtubeEmbed=safeUrl?getYouTubeEmbedUrl(safeUrl):'';
  let player='<div style="height:100%;display:grid;place-items:center;color:#aab6ca">এই ভিডিওর জন্য বৈধ Player URL দেওয়া হয়নি।</div>';
- if(safeUrl&&/\.m3u8(\?.*)?$/i.test(safeUrl))player='<video id="hlsPlayer" controls playsinline></video>';
- else if(safeUrl&&/\.(mp4|webm|ogg)(\?.*)?$/i.test(safeUrl))player='<video controls playsinline src="'+esc(safeUrl)+'"></video>';
+ if(safeUrl&&/\\.m3u8(\\?.*)?$/i.test(safeUrl))player='<video id="hlsPlayer" controls playsinline></video>';
+ else if(safeUrl&&/\\.(mp4|webm|ogg)(\\?.*)?$/i.test(safeUrl))player='<video controls playsinline src="'+esc(safeUrl)+'"></video>';
  else if(facebookEmbed)player='<iframe src="'+esc(facebookEmbed)+'" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="eager" referrerpolicy="origin"></iframe>';
+ else if(youtubeEmbed)player='<iframe src="'+esc(youtubeEmbed)+'" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="eager" referrerpolicy="strict-origin-when-cross-origin"></iframe>';
  else if(safeUrl)player='<iframe src="'+esc(safeUrl)+'" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="eager" referrerpolicy="strict-origin-when-cross-origin"></iframe>';
  $('playerHost').innerHTML=player;
- if(safeUrl&&/\.m3u8(\?.*)?$/i.test(safeUrl)){
+ if(safeUrl&&/\\.m3u8(\\?.*)?$/i.test(safeUrl)){
   const video=$('hlsPlayer');
   if(window.Hls&&Hls.isSupported()){currentHls=new Hls();currentHls.loadSource(safeUrl);currentHls.attachMedia(video);}
   else if(video&&video.canPlayType('application/vnd.apple.mpegurl'))video.src=safeUrl;
