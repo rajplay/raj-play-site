@@ -20,8 +20,8 @@ jobs:
           for (const file of ['index.html', 'admin.html']) {
             const html = fs.readFileSync(file, 'utf8');
             if (!/^<!doctype html>/i.test(html.trimStart())) throw new Error(file + ': missing HTML doctype');
-            const scripts = [...html.matchAll(/<script\\b([^>]*)>([\\s\\S]*?)<\\/script\\s*>/gi)]
-              .filter(match => !/\\bsrc\\s*=/.test(match[1]));
+            const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)]
+              .filter(match => !/\bsrc\s*=/.test(match[1]));
             if (!scripts.length) throw new Error(file + ': no inline scripts found');
             scripts.forEach((match, i) => {
               try { new vm.Script(match[2], { filename: file + ':inline-script-' + (i + 1) }); }
